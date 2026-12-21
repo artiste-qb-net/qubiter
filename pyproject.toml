@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qubiter"
+version = "1.0.1"
+description = "Python tools for reading, writing, compiling, simulating quantum computer circuits."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "qubiter contributors", email = "rrtucci@gmail.com" },
+]
+keywords = ["quantum compiler"]
+license = { text = "BSD-3-Clause" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "IPython",
+    "networkx",
+]
+
+[project.optional-dependencies]
+# Optional integrations quarantined during the Python 3.14 port.
+# The Rigetti modules target pyquil 1.x APIs (QVMConnection) removed
+# in modern pyquil; install at your own risk. See PORTING_NOTES.md.
+heavy = [
+    "tensorflow",
+    "pyquil",
+    "openfermion",
+    "autograd",
+]
+notebooks = [
+    "nbformat",
+    "nbconvert",
+]
+dev = [
+    "graphviz",
+]
+
+[project.urls]
+Homepage = "https://github.com/artiste-qb-net/qubiter"
+
+[tool.setuptools.packages.find]
+include = ["qubiter*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.pdf", "*.ipynb", "*.md", "*.tex", "*.sty"]
+qubiter = ["quantum_CSD_compiler/*.md"]
