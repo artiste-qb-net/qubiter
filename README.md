@@ -21,6 +21,15 @@ software based on Qubiter's docstrings and code:
 
 ## Installation
 
+> **2025 note:** this repo has been ported to current Python (3.10+,
+> numpy 2.x). See `PORTING_NOTES.md` for what changed. The recommended
+> installation is a virtual environment plus an editable install:
+> ```
+> python3 -m venv .venv
+> source .venv/bin/activate
+> pip install -e .
+> ```
+
 The simplest thing that avoids 
 many of the installation hassles is to get an account 
 on our Amazon cloud service
