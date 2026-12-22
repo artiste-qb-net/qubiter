@@ -87,6 +87,55 @@ Modules guarded but **working** when their optional dependency is installed
 - `%`-style string formatting (no f-string conversion).
 - `run_all_nb.py` (notebook runner) and `classgraph.py` — untouched.
 
+## Marimo notebooks
+
+The Jupyter notebooks in `jupyter_notebooks/` were ported to
+[marimo](https://marimo.io) in `qubiter/marimo_notebooks/` (the Jupyter
+versions are kept as the historical record). The marimo versions run both
+in `marimo edit <name>.py` and as plain scripts:
+
+```bash
+cd qubiter/marimo_notebooks
+python run_all_marimo.py   # runs every notebook as a script (MPLBACKEND=Agg)
+```
+
+The port was mechanical: `marimo convert` followed by replacing each
+star-import cell (which marimo cannot parse into its dataflow graph) with
+explicit imports, removing the Jupyter-era `os.chdir`/`sys.path` hacks
+(the installed package makes them unnecessary), and renaming variables
+that marimo's one-definition-per-variable rule rejects.
+
+Skipped (not ported, Jupyter originals remain):
+
+- `MeanHamilMinimizer_rigetti_autograd`, `MeanHamilMinimizer_rigetti_scipy`,
+  `Stairs_ckt_its_gradients_in_rigetti` — pyquil 1.x era, same reason as the
+  quarantined modules above.
+- `widget_adjustable_parametric_circuit` — built on ipywidgets and a
+  `run_sim_gui` helper module that is not in the repo.
+- `SUMMARY` — an auto-generated catalog of the Jupyter folder.
+
+Two notebooks needed small extra fixes beyond the mechanical recipe:
+the Teleportation notebooks use `seaborn` (heatmap) and pandas' `.style`
+(needs `jinja2`) — both added to the `notebooks` extra; and in
+`Fedortchenko-paper.py` the original rebinding trick (a helper closing
+over a writer variable that a later cell reassigns) is illegal under
+marimo's one-definition rule, so the helper now takes the writer as an
+argument.
+
+Running the notebooks rewrites some `io_folder` fixtures that they share
+with module `main()`s — dual ownership that existed in 2019 too. Two pairs
+flip-flop between the notebook demo and the module main:
+
+- `forbidden_cnots_ibm_X1_5_*`: the module main expands for the Yorktown
+  chip map, the notebook demos the ibmqx2 map — same input circuit, but
+  ibmqx2 forbids more CNOT directions, hence Hadamard-sandwich reversals.
+- `stairs_deriv_writer_test_4_*`: the main writes placeholder variables
+  (`#50`, …), the notebook writes evaluated angles.
+
+The committed goldens are the module-main versions (the `run_all_py.py`
+regression signal stays clean); running the corresponding notebook will
+dirty those four files again — expected, not a regression.
+
 ## Verification loop
 
 The historical regression signal: every module has a `main()` harness, and

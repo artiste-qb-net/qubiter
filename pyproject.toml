@@ -40,6 +40,11 @@ heavy = [
 notebooks = [
     "nbformat",
     "nbconvert",
+    # marimo_notebooks/ (see PORTING_NOTES.md); jinja2 is needed by
+    # pandas' .style accessor used in the Teleportation notebooks
+    "marimo",
+    "seaborn",
+    "jinja2",
 ]
 dev = [
     "graphviz",
