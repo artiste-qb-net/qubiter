@@ -1,5 +1,11 @@
 from qubiter.SEO_simulator import *
-import tensorflow as tf
+try:
+    import tensorflow as tf
+except ImportError as e:
+    raise ImportError(
+        "SEO_simulator_tf requires tensorflow, an optional dependency "
+        "not installed by default (pip install qubiter[heavy]). "
+        "See PORTING_NOTES.md.") from e
 
 
 class SEO_simulator_tf(SEO_simulator):

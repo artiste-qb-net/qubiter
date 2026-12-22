@@ -103,7 +103,7 @@ class StateVec:
 
     @staticmethod
     def get_random_st_vec(num_qbits, rand_seed=None):
-        """
+        r"""
         Returns StateVec for random state ``\sum_b^n A(b^n)|b^n>``,
         ``b^n \in { 0, 1}^n``, where n=num_qbits and ``\sum_b^n |A( b^n)|^2
         = 1``.
@@ -131,7 +131,7 @@ class StateVec:
 
     @staticmethod
     def get_standard_basis_st_vec(spin_dir_list, ZL=True):
-        """
+        r"""
         If ZL = True, returns StateVec for state ``...|s2>|s1>|s0>``,
         where ``spin_dir_list=[...,s2, s1, s0], s_j \in {0, 1}`` for all j,
         ``|0> = [1, 0]^t`` and ``|1> = [0,1]^t``, t = transpose. If ZL =
@@ -366,7 +366,7 @@ class StateVec:
         return np.real(x*np.conj(x))
 
     def get_mean_value_of_real_diag_mat(self, real_arr):
-        """
+        r"""
         In Quantum Mechanics, one often needs to calculate the mean value of
         a Hermitian operator H, ``mean= <psi|H|psi>``. Let ``H = U^\dag D U``,
         where U is unitary and D is real diagonal matrix. If ``self = U|psi>``,
