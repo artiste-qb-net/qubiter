@@ -45,7 +45,7 @@ The project included classes for reading and writing quantum circuit files. Also
 
 The simulator hasn't been bench-marked and is not expected to be able to compete with other QC frameworks, but it should still be reasonably fast as it relies on Numpy.
 
-Besides being amply documented with docstrings, each class has a main method at the end giving examples of its usage (and testing it). The project also includes a large collection of Jupyter notebooks, that ww also ported to Marimo. We believe these are still a valuable resource for learning some physics and basics of Quantum Computing.
+Besides being amply documented with docstrings, each class has a main method at the end giving examples of its usage (and testing it). The project also includes a large collection of Jupyter notebooks, that we also ported to Marimo. We believe these are still a valuable resource for learning some physics and the basics of Quantum Computing.
 
 The quantum circuits are saved as text files, which fasciltates easy exchange between QC environments, although you will have to write your own parser for this.
 
