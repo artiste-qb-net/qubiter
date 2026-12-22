@@ -4,7 +4,13 @@ import qubiter.utilities_gen as utg
 from qubiter.CodaSEO_writer import *
 from qubiter.SEO_simulator import *
 from qubiter.CktEmbedder import *
-from openfermion.ops import QubitOperator
+try:
+    from openfermion.ops import QubitOperator
+except ImportError as e:
+    raise ImportError(
+        "MeanHamilMinimizer requires openfermion, an optional dependency "
+        "not installed by default (pip install qubiter[heavy]). "
+        "See PORTING_NOTES.md.") from e
 import sys
 
 
