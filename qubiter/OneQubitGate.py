@@ -452,7 +452,7 @@ class OneQubitGate:
 
     @staticmethod
     def mat_Sdag(lib='np'):
-        r"""
+        """
         returns ``S^\dag``.
 
         Parameters
@@ -493,7 +493,7 @@ class OneQubitGate:
 
     @staticmethod
     def mat_Tdag(lib='np'):
-        r"""
+        """
         returns ``T^\dag``.
 
         Parameters

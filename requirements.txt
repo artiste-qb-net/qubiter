@@ -1,0 +1,16 @@
+autograd
+#cuncsd_sq
+graphviz
+IPython
+#ipywidget
+matplotlib
+nbconvert
+nbformat
+networkx
+numpy
+openfermion
+pandas
+#pennylane
+#pyquil
+scipy
+#tensorflow

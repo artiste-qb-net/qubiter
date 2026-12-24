@@ -5,18 +5,11 @@ from qubiter.device_specific.Qubiter_to_RigettiPyQuil import *
 from qubiter.device_specific.RigettiTools import *
 import qubiter.utilities_gen as utg
 
-try:
-    from openfermion.ops import QubitOperator
+from openfermion.ops import QubitOperator
 
-    from pyquil.quil import Program, Pragma
-    from pyquil.gates import *
-    from pyquil.api import WavefunctionSimulator
-except ImportError as e:
-    raise ImportError(
-        "MeanHamil_rigetti requires openfermion and pyquil, optional "
-        "dependencies not installed by default. Note: this module targets "
-        "pyquil 1.x/2.x APIs and has not been ported to modern pyquil. "
-        "See PORTING_NOTES.md.") from e
+from pyquil.quil import Program, Pragma
+from pyquil.gates import *
+from pyquil.api import WavefunctionSimulator
 
 
 class MeanHamil_rigetti(MeanHamil):

@@ -7,7 +7,3 @@ __pycache__
 *.dvi
 *.log
 *.synctex
-.venv/
-*.egg-info/
-build/
-dist/
