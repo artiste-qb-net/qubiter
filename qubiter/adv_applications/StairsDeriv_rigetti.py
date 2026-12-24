@@ -8,21 +8,14 @@ from qubiter.CGateExpander import *
 import itertools as it
 import copy as cp
 
-try:
-    from openfermion.ops import QubitOperator
+from openfermion.ops import QubitOperator
 
-    from pyquil.quil import Program
-    from pyquil.api import QVMConnection
-    from pyquil.gates import *
-    from pyquil import get_qc
-    from pyquil.api import WavefunctionSimulator
-    # from pyquil.reference_simulator import ReferenceWavefunctionSimulator
-except ImportError as e:
-    raise ImportError(
-        "StairsDeriv_rigetti requires openfermion and pyquil, optional "
-        "dependencies not installed by default. Note: this module targets "
-        "pyquil 1.x APIs (QVMConnection) removed in modern pyquil and has "
-        "not been ported. See PORTING_NOTES.md.") from e
+from pyquil.quil import Program
+from pyquil.api import QVMConnection
+from pyquil.gates import *
+from pyquil import get_qc
+from pyquil.api import WavefunctionSimulator
+# from pyquil.reference_simulator import ReferenceWavefunctionSimulator
 
 
 class StairsDeriv_rigetti(StairsDeriv):

@@ -35,8 +35,7 @@ def Feynman(rads2, rads1):
     
         mat_dict = OneQubitGate.const_dict(0)
         vec = [rad_ang_x, rad_ang_y, rad_ang_z]
-        n = OneQubitGate.get_fun(lib, 'sqrt')(
-            vec[0]**2 + vec[1]**2 + vec[2]**2)
+        n = OneQubitGate.get_fun(lib, 'sqrt')(vec[0]**2 + vec[1]**2 + vec[2]**2)
         if abs(n) < 1e-8:
             mat_dict['00'] = 1
             mat_dict['11'] = 1

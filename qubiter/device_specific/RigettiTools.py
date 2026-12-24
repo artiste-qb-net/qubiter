@@ -1,14 +1,7 @@
 # from pyquil import get_qc
 # from pyquil.api._base_connection import ForestConnection
-try:
-    from pyquil.gates import RX, RY
-    from pyquil.quil import Program
-except ImportError as e:
-    raise ImportError(
-        "RigettiTools requires pyquil, an optional dependency not "
-        "installed by default. Note: this module targets pyquil 1.x/2.x "
-        "APIs and has not been ported to modern pyquil. "
-        "See PORTING_NOTES.md.") from e
+from pyquil.gates import RX, RY
+from pyquil.quil import Program
 import sys
 if 'autograd.numpy' not in sys.modules:
     import numpy as np
